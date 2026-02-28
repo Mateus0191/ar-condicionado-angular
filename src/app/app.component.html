@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="card">
+
+    <h1>Controle Inteligente de Ar-Condicionado</h1>
+    <p class="subtitulo">
+      Sistema Fuzzy para ajuste automático de potência
+    </p>
+
+    <div class="campo">
+      <label> Temperatura do Ambiente</label>
+      <span>{{ temperatura }} °C</span>
+      <input
+        type="range"
+        min="10"
+        max="45"
+        [(ngModel)]="temperatura"
+      />
+    </div>
+
+    <div class="campo">
+      <label> Pessoas no Ambiente</label>
+      <span>{{ pessoas }}</span>
+      <input
+        type="range"
+        min="0"
+        max="10"
+        [(ngModel)]="pessoas"
+      />
+    </div>
+
+    <button class="btn-calcular" (click)="calcular()">
+      Calcular Potência
+    </button>
+
+    <div class="resultado" *ngIf="resultado">
+      <h2>Resultado</h2>
+      <p>
+         Potência:
+        <strong>{{ resultado.potencia }}%</strong>
+      </p>
+      <p>
+         Nível:
+        <strong>{{ resultado.nivel }}</strong>
+      </p>
+    </div>
+
+  </div>
+</div>
